@@ -81,19 +81,19 @@ python app.py
 
 ```
 oakwood_booking/
-├── app.py              Flask routes (auth, dashboard, booking CRUD)
-├── db.py                SQLite access layer (schema + parameterised queries)
-├── security.py           Password hashing/salting (PBKDF2-HMAC-SHA256)
+├── app.py Flask routes (auth, dashboard, booking CRUD)
+├── db.py SQLite access layer (schema + parameterised queries)
+├── security.py Password hashing/salting (PBKDF2-HMAC-SHA256)
 ├── requirements.txt
 ├── templates/
-│   ├── base.html          Shared layout/navigation
-│   ├── register.html       Account creation form
+│   ├── base.html Shared layout/navigation
+│   ├── register.html Account creation form
 │   ├── login.html
-│   ├── dashboard.html        Member home page
-│   ├── book_class.html         Book a new session
-│   ├── my_bookings.html          View/edit/delete all sessions
+│   ├── dashboard.html Member home page
+│   ├── book_class.html Book a new session
+│   ├── my_bookings.html View/edit/delete all sessions
 │   └── edit_booking.html
-└── static/               (empty - reserved for custom CSS/JS/images)
+└── static/ (empty - reserved for custom CSS/JS/images)
 ```
 
 ## Data model
