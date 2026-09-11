@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Oakwood Life Center{% endblock %}
+{% block content %}
+<div class="oak-hero rounded-4 p-4 p-md-5 mb-4">
+  <h2 class="mb-1">Welcome, {{ user.full_name }} 👋</h2>
+  <p class="mb-0 opacity-75">@{{ user.username }} &middot; {{ user.email }}</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <div class="fs-2 fw-bold text-success">{{ total_bookings }}</div>
+      <div class="text-muted">Total sessions booked</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 text-center">
+      <div class="fs-2 fw-bold text-success">{{ upcoming|length }}</div>
+      <div class="text-muted">Upcoming sessions</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 text-center d-flex align-items-center justify-content-center">
+      <a href="{{ url_for('book_class') }}" class="btn btn-success">+ Book a class</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h5>Next up</h5>
+      {% if upcoming %}
+        <ul class="list-group list-group-flush">
+          {% for b in upcoming %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><strong>{{ b.class_type }}</strong> &middot; {{ b.session_date }} at {{ b.session_time }}</span>
+              <a href="{{ url_for('edit_booking', booking_id=b.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            </li>
+          {% endfor %}
+        </ul>
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-link mt-2">View all sessions →</a>
+      {% else %}
+        <p class="text-muted mb-2">You have no upcoming sessions yet.</p>
+        <a href="{{ url_for('book_class') }}" class="btn btn-success">Book your first class</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h5>Your profile</h5>
+      <table class="table table-sm mb-0">
+        <tbody>
+          <tr><th class="text-muted">Education</th><td>{{ user.education_level or '—' }} {% if user.institution %}({{ user.institution }}){% endif %}</td></tr>
+          <tr><th class="text-muted">Occupation</th><td>{{ user.occupation or '—' }} {% if user.employer %}at {{ user.employer }}{% endif %}</td></tr>
+          <tr><th class="text-muted">Phone</th><td>{{ user.phone or '—' }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

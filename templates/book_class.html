@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Book a class · Oakwood Life Center{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4 p-md-5">
+      <h2 class="mb-1">Book a class</h2>
+      <p class="text-muted mb-4">Choose a class, date and time slot.</p>
+      <form method="POST" action="{{ url_for('book_class') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="mb-3">
+          <label class="form-label">Class</label>
+          <select name="class_type" class="form-select" required>
+            <option value="" disabled {% if not form.class_type %}selected{% endif %}>Select a class</option>
+            {% for c in class_types %}
+              <option value="{{ c }}" {% if form.class_type == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="session_date" class="form-control" min="{{ today }}" value="{{ form.session_date or '' }}" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Time</label>
+          <select name="session_time" class="form-select" required>
+            <option value="" disabled {% if not form.session_time %}selected{% endif %}>Select a time</option>
+            {% for t in time_slots %}
+              <option value="{{ t }}" {% if form.session_time == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success px-4">Confirm booking</button>
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-link">View my sessions</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

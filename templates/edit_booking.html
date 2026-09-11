@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Edit session · Oakwood Life Center{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4 p-md-5">
+      <h2 class="mb-1">Edit session</h2>
+      <p class="text-muted mb-4">Change the class, date or time for this booking.</p>
+      <form method="POST" action="{{ url_for('edit_booking', booking_id=booking.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="mb-3">
+          <label class="form-label">Class</label>
+          <select name="class_type" class="form-select" required>
+            {% for c in class_types %}
+              <option value="{{ c }}" {% if booking.class_type == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="session_date" class="form-control" value="{{ booking.session_date }}" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Time</label>
+          <select name="session_time" class="form-select" required>
+            {% for t in time_slots %}
+              <option value="{{ t }}" {% if booking.session_time == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success px-4">Save changes</button>
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-link">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
