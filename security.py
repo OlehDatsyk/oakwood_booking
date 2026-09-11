@@ -32,7 +32,7 @@ import secrets
 # PBKDF2 tuning. 200,000 rounds of SHA-256 is in line with current
 # OWASP guidance for PBKDF2-HMAC-SHA256 (OWASP recommends >= 600,000 for
 # SHA-256 as of 2023-2024 guidance revisions; 200,000 is used here to
-# keep local demo/dev logins responsive — raise PBKDF2_ITERATIONS for a
+# keep local demo/dev logins responsive - raise PBKDF2_ITERATIONS for a
 # production deployment).
 PBKDF2_ITERATIONS = 200_000
 SALT_BYTES = 16  # 128-bit salt
@@ -43,7 +43,7 @@ def hash_password(plain_password: str) -> tuple[str, str]:
     """
     Generate a new random salt and hash `plain_password` with it.
 
-    Returns (salt_hex, hash_hex) — both are stored in the users table.
+    Returns (salt_hex, hash_hex) - both are stored in the users table.
     """
     salt = secrets.token_bytes(SALT_BYTES)
     pwd_hash = hashlib.pbkdf2_hmac(

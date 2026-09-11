@@ -4,7 +4,7 @@ db.py
 All data access for the Oakwood Life Center booking system.
 
 The data store is a real SQLite database file (oakwood.db), accessed with
-Python's built-in `sqlite3` module and plain parameterised SQL — i.e. a
+Python's built-in `sqlite3` module and plain parameterised SQL - i.e. a
 genuine relational database, NOT a CSV or plain text file. Every query
 uses "?" placeholders, so user input is always passed as bound
 parameters and never string-concatenated into SQL (this is what
@@ -12,7 +12,7 @@ prevents SQL injection).
 
 Swapping to a client/server database later (PostgreSQL, MySQL, etc.) only
 means changing `get_db()` to open a different connection (e.g. via
-psycopg2) — the rest of the app talks to this module, not to sqlite3
+psycopg2) - the rest of the app talks to this module, not to sqlite3
 directly.
 """
 

@@ -39,7 +39,7 @@
             </li>
           {% endfor %}
         </ul>
-        <a href="{{ url_for('my_bookings') }}" class="btn btn-link mt-2">View all sessions →</a>
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-link mt-2">View all sessions -></a>
       {% else %}
         <p class="text-muted mb-2">You have no upcoming sessions yet.</p>
         <a href="{{ url_for('book_class') }}" class="btn btn-success">Book your first class</a>
@@ -52,9 +52,9 @@
       <h5>Your profile</h5>
       <table class="table table-sm mb-0">
         <tbody>
-          <tr><th class="text-muted">Education</th><td>{{ user.education_level or '—' }} {% if user.institution %}({{ user.institution }}){% endif %}</td></tr>
-          <tr><th class="text-muted">Occupation</th><td>{{ user.occupation or '—' }} {% if user.employer %}at {{ user.employer }}{% endif %}</td></tr>
-          <tr><th class="text-muted">Phone</th><td>{{ user.phone or '—' }}</td></tr>
+          <tr><th class="text-muted">Education</th><td>{{ user.education_level or '-' }} {% if user.institution %}({{ user.institution }}){% endif %}</td></tr>
+          <tr><th class="text-muted">Occupation</th><td>{{ user.occupation or '-' }} {% if user.employer %}at {{ user.employer }}{% endif %}</td></tr>
+          <tr><th class="text-muted">Phone</th><td>{{ user.phone or '-' }}</td></tr>
         </tbody>
       </table>
     </div>

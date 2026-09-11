@@ -1,5 +1,5 @@
 """
-Oakwood Life Center — Booking System
+Oakwood Life Center - Booking System
 =====================================
 A small Flask web app that lets a member create an account (collecting
 personal, education and work details), log in, and book / view / edit /
@@ -11,7 +11,7 @@ Security highlights
   PBKDF2-HMAC-SHA256 using a unique random salt per user (see
   security.py). Only the salt + hash are stored in the database.
 * All data lives in a real SQLite database (oakwood.db) accessed only
-  through parameterised queries (db.py) — never a CSV/text file, and
+  through parameterised queries (db.py) - never a CSV/text file, and
   never raw string-built SQL.
 * Every state-changing form (register, login, book, edit, delete)
   carries a per-session CSRF token that is validated on submit.
@@ -21,7 +21,7 @@ Security highlights
   view/edit/delete their own bookings).
 * The Flask secret key (used to sign session cookies) is read from the
   FLASK_SECRET_KEY environment variable in production; a random key is
-  generated on each run otherwise (fine for local/dev use — see README).
+  generated on each run otherwise (fine for local/dev use - see README).
 
 Run locally:
     python app.py
@@ -239,7 +239,7 @@ def book_class():
             errors.append("Please choose a valid date.")
 
         if not errors and db.count_bookings_for_slot(class_type, session_date, session_time) >= 12:
-            errors.append("That session is fully booked — please choose another time.")
+            errors.append("That session is fully booked - please choose another time.")
 
         if errors:
             for e in errors:
