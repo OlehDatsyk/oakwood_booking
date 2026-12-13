@@ -1,5 +1,9 @@
 # Oakwood Life Center - Booking System
 
+> **Live demo:** [oakwood-booking.onrender.com](https://oakwood-booking.onrender.com) · **Repository:** [OlehDatsyk/oakwood_booking](https://github.com/OlehDatsyk/oakwood_booking)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 A Python/Flask web app for the Oakwood Life Center. Members create an
 account (with personal, education and work details), log in, and then
 book, view, edit and delete class sessions - **Spinning**, **Swimming**,
