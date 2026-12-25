@@ -136,3 +136,7 @@ framework. For a larger production system you'd likely swap:
 - the hand-rolled session/CSRF logic -> Flask-Login + Flask-WTF,
 - PBKDF2 -> bcrypt/argon2 (via the `passlib` or `argon2-cffi` packages),
   which are purpose-built password-hashing algorithms.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
