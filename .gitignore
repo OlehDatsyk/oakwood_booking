@@ -1,0 +1,12 @@
+# Runtime database: created by db.init_db() on first run; holds member data.
+oakwood.db
+*.db-journal
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local environments and secrets
+.venv/
+venv/
+.env
